@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Small Business CRM</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="login-page">
+  <div id="app">
+    <section id="authSection" class="card auth-card">
+      <h1>CRM for Small Business</h1>
+      <p class="muted">Simple and cost-effective customer relationship management.</p>
+      <form id="loginForm">
+        <div class="role-selector">
+          <label class="role-label">Login as</label>
+          <div class="role-options">
+            <input type="radio" id="roleAdmin" name="loginRole" value="Admin" required checked>
+            <label for="roleAdmin" class="role-option">Admin</label>
+            
+            <input type="radio" id="roleEmployee" name="loginRole" value="Employee" required>
+            <label for="roleEmployee" class="role-option">Employee</label>
+          </div>
+        </div>
+        
+        <label>
+          Username
+          <input id="username" type="text" required placeholder="admin">
+        </label>
+        <label>
+          Password
+          <input id="password" type="password" required placeholder="admin123">
+        </label>
+        <button type="submit">Login</button>
+      </form>
+
+      <p id="authError" class="error hidden">Invalid username or password.</p>
+    </section>
+    <section id="crmSection" class="hidden"></section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

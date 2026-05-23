@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM Customers</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <h2>Customers</h2>
+      <button id="logoutBtn" class="secondary">Logout</button>
+    </header>
+    <nav class="tabs">
+      <a class="tab" data-page="dashboard" href="/dashboard.html">Dashboard</a>
+      <a class="tab" data-page="employees" href="/employees.html">Employees</a>
+      <a class="tab" data-page="customers" href="/customers.html">Customers</a>
+      <a class="tab" data-page="products" href="/products.html">Products</a>
+      <a class="tab" data-page="orders" href="/orders.html">Orders</a>
+      <a class="tab" data-page="payments" href="/payments.html">Payments</a>
+      <a class="tab" data-page="followups" href="/followups.html">Follow-ups</a>
+      <a class="tab" data-page="feedback" href="/feedback.html">Feedback</a>
+      <a class="tab" data-page="reports" href="/reports.html">Reports</a>
+    </nav>
+    <main>
+      <section class="tab-content">
+        <div class="card">
+          <h3>Add Customer</h3>
+          <form id="customerForm" class="grid grid-2">
+            <input id="customerName" type="text" placeholder="Customer name" required>
+            <input id="customerPhone" type="tel" placeholder="Phone number" required>
+            <input id="customerEmail" type="email" placeholder="Email">
+            <input id="customerAddress" type="text" placeholder="Address">
+            <button type="submit">Add Customer</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Customer List</h3>
+          <input id="customerSearch" type="text" placeholder="Search customer by name">
+          <div id="customersList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

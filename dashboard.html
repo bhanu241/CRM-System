@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="admin-dashboard-page">
+  <div id="app" class="dashboard-container admin-layout-modern">
+    <aside class="sidebar modern-sidebar">
+      <div class="logo">
+        <div class="logo-icon"><i class="fa-solid fa-chart-pie"></i></div>
+        <h2>Business<span>CRM</span></h2>
+      </div>
+      <nav class="sidebar-menu">
+        <a class="tab menu-item" data-page="dashboard" href="/dashboard.html"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+        <a class="tab menu-item" data-page="customers" href="/customers.html"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+        <a class="tab menu-item" data-page="orders" href="/orders.html"><i class="fa-solid fa-cart-shopping"></i><span>Orders</span></a>
+        <a class="tab menu-item" data-page="products" href="/products.html"><i class="fa-solid fa-box-open"></i><span>Products</span></a>
+        <a class="tab menu-item" data-page="employees" href="/employees.html"><i class="fa-solid fa-user-tie"></i><span>Employees</span></a>
+        <a class="tab menu-item" data-page="payments" href="/payments.html"><i class="fa-solid fa-wallet"></i><span>Payments</span></a>
+        <a class="tab menu-item" data-page="followups" href="/followups.html"><i class="fa-solid fa-phone-volume"></i><span>Follow-ups</span></a>
+        <a class="tab menu-item" data-page="feedback" href="/feedback.html"><i class="fa-solid fa-message"></i><span>Feedback</span></a>
+        <a class="tab menu-item" data-page="reports" href="/reports.html"><i class="fa-solid fa-chart-line"></i><span>Reports</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="menu-item secondary"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Sign Out</span></button>
+      </div>
+    </aside>
+    <main class="main-panel modern-main">
+      <header class="top-navbar">
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Search for anything..." aria-label="Search dashboard">
+        </div>
+        <div class="nav-right">
+          <div class="notification-icon">
+            <i class="fa-regular fa-bell"></i>
+            <span class="badge">0</span>
+          </div>
+          <div class="profile">
+            <div class="avatar">A</div>
+            <div class="profile-info">
+              <span class="name">Admin</span>
+              <span class="role">Dashboard</span>
+            </div>
+          </div>
+        </div>
+      </header>
+      <section class="tab-content dashboard-content">
+        <div class="greeting">
+          <h1>Hello, User</h1>
+          <p>Here is what is happening in your CRM today.</p>
+        </div>
+        <div class="summary-cards grid grid-4" id="metricsGrid"></div>
+        <div class="charts-section">
+          <div class="card chart-card">
+            <div class="card-header">
+              <h3>Monthly Revenue</h3>
+            </div>
+            <div class="chart-container">
+              <canvas id="revenueChart"></canvas>
+            </div>
+            <div id="salesDynamics" class="mini-chart hidden"></div>
+          </div>
+          <div class="card chart-card">
+            <div class="card-header">
+              <h3>Sales by Category</h3>
+            </div>
+            <div class="chart-container">
+              <canvas id="categoryChart"></canvas>
+            </div>
+            <div id="financeOverview" class="stack-metrics hidden"></div>
+          </div>
+        </div>
+        <div class="orders-section">
+          <div class="card orders-card">
+            <div class="card-header">
+              <h3>Recent Orders</h3>
+            </div>
+            <div class="status-tabs">
+              <button class="tab-btn active" data-status="new" type="button">New Orders</button>
+              <button class="tab-btn" data-status="processing" type="button">Processing</button>
+              <button class="tab-btn" data-status="pending" type="button">Pending</button>
+              <button class="tab-btn" data-status="delivered" type="button">Delivered</button>
+            </div>
+            <div id="recentOrders"></div>
+          </div>
+          <div class="card orders-card">
+            <div class="card-header">
+              <h3>Customer Order Snapshot</h3>
+            </div>
+            <div id="customerOrderTable"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+
+</html>

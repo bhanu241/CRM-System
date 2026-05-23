@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM Employee Management</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="dashboard-shell">
+    <aside class="sidebar">
+      <h3>Business CRM</h3>
+      <nav class="tabs vertical-tabs">
+        <a class="tab" data-page="dashboard" href="/dashboard.html">Analytics</a>
+        <a class="tab" data-page="employees" href="/employees.html">Employees</a>
+        <a class="tab" data-page="customers" href="/customers.html">Customers</a>
+        <a class="tab" data-page="products" href="/products.html">Products</a>
+        <a class="tab" data-page="orders" href="/orders.html">Orders</a>
+        <a class="tab" data-page="payments" href="/payments.html">Payments</a>
+        <a class="tab" data-page="followups" href="/followups.html">Follow-ups</a>
+        <a class="tab" data-page="feedback" href="/feedback.html">Feedback</a>
+        <a class="tab" data-page="reports" href="/reports.html">Reports</a>
+      </nav>
+      <button id="logoutBtn" class="secondary">Sign Out</button>
+    </aside>
+    <main class="main-panel">
+      <header class="topbar"><h2>Admin Employee Module</h2></header>
+      <section class="tab-content">
+        <div class="card">
+          <h3>Add Employee</h3>
+          <form id="employeeForm" class="grid grid-2">
+            <input id="employeeName" type="text" placeholder="Employee username" required>
+            <input id="employeeEmail" type="email" placeholder="Employee email" required>
+            <input id="employeePassword" type="password" placeholder="Temporary password" required>
+            <button type="submit">Add Employee</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Employee List</h3>
+          <div id="employeesList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
